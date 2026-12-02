@@ -198,6 +198,15 @@ video{object-fit:contain}
 @keyframes cuePulse{50%{width:38px;opacity:.45}}
 @media(max-width:650px){.hero-content{padding:45px 5px 74px}.hero-kicker{font-size:9px;letter-spacing:.14em}.hero-sparkle{font-size:20px}.sparkle-one{left:7%;top:22%}.sparkle-two{right:7%;bottom:20%}.hero-footnote{font-size:10px;line-height:1.7}}
 
+
+/* Final requested refinements */
+.letter-next{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:min(290px,82vw);padding:12px 24px}
+.letter-next-main{font-size:16px}
+.letter-next-sub{font:11px Arial,sans-serif;letter-spacing:.035em;opacity:.78}
+.cat-video-frame{padding:0;border:0;background:transparent;box-shadow:0 18px 50px #08061766;overflow:hidden}
+.cat-video-frame video{width:100%;height:auto;max-height:72svh;object-fit:contain;border-radius:18px;background:#100e20;cursor:pointer}
+@media(max-width:650px){.cat-video-frame video{max-height:68svh;border-radius:15px}}
+
 </style>
 </head>
 <body>
@@ -212,14 +221,11 @@ video{object-fit:contain}
   <div class="hero-sparkle sparkle-one" aria-hidden="true">✧</div>
   <div class="hero-sparkle sparkle-two" aria-hidden="true">☾</div>
   <div class="wrap hero-content fade visible">
-    <div class="hero-kicker"><span></span> A little universe, just for today <span></span></div>
-    <div class="eyebrow">15 December 2026 · A day to celebrate</div>
+    <div class="hero-kicker"><span></span> A little birthday universe <span></span></div>
+    <div class="eyebrow">15 December 2026</div>
     <h1>For <span class="script">Safiyyah</span></h1>
-    <div class="hero-divider"><i></i> ✧ <i></i></div>
-    <p>Some days arrive quietly, yet leave the world a little brighter.<br>This little corner of the universe is here to celebrate yours.</p>
-    <button class="btn hero-cta" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">Step into your little surprise <span>♡</span></button>
-    <div class="hero-footnote">A few wishes, a tiny visitor, and a little moonlight.</div>
-    <div id="musicState">A quiet little corner of the universe, made for your day.</div>
+    <p>A little surprise, made just for your day.</p>
+    <button class="btn hero-cta" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">Step inside <span>🤩</span></button>
   </div>
   <div class="scroll-cue" aria-hidden="true"><span></span> SCROLL GENTLY</div>
 </section>
@@ -234,8 +240,7 @@ video{object-fit:contain}
         <div class="letter">May the coming year bring you gentle days, brave beginnings, unexpected laughter and all the little things that make life lovely. <br><br>— A birthday wish, with warmth.</div>
         <div class="flap"></div><div class="seal">☾</div>
       </div>
-      <button class="btn ghost" id="letterNext" onclick="letterButtonAction()">Open your letter</button>
-      <p id="letterHint" class="transition-hint" aria-live="polite">A little note is waiting inside.</p>
+      <button class="btn ghost letter-next" id="letterNext" onclick="letterButtonAction()"><span class="letter-next-main">Open your letter</span><span class="letter-next-sub" id="letterHint" aria-live="polite">A little note is waiting inside.</span></button>
     </div>
   </div>
 </section>
@@ -253,15 +258,8 @@ video{object-fit:contain}
         <button class="btn next-wish-btn" onclick="goTo('wishes')">Wait! some wishes meant for you. watch them here. ✨</button>
       </div>
     </div>
-    <div class="video-frame">
-      <video id="catVideo" controls playsinline poster="" hidden></video>
-      <div id="videoPlaceholder" style="padding:28px 12px;color:#d9cdec">
-        <div style="font-size:38px">🐈</div>
-        <p style="margin:8px 0">Your birthday cat video will appear here.</p>
-        <label class="upload" for="videoUpload">＋ Add the cat video</label>
-        <input id="videoUpload" type="file" accept="video/*">
-        <div style="font:11px Arial,sans-serif;color:#a99abe">The video stays on this device; it is not uploaded anywhere.</div>
-      </div>
+    <div class="video-frame cat-video-frame">
+      <video id="catVideo" src="cat-birthday.mp4" autoplay muted loop playsinline preload="auto" aria-label="A birthday cat bringing a cake" title="Tap the video to turn sound on or off"></video>
     </div>
   </div>
 </section>
@@ -317,7 +315,7 @@ video{object-fit:contain}
     <h2 class="script final-line">May life be lovely to you, Safiyyah.</h2>
     <p class="final-line">May this new chapter bring kind people, beautiful surprises, and memories worth keeping.</p>
     <p class="final-line">May you keep finding little reasons to smile, even on ordinary days.</p>
-    <h1 class="final-line">Happy Birthday <span class="script">✦</span></h1>
+    <h1 class="final-line">Happy Birthday <span class="script">🥳</span></h1>
     <p class="final-line">And that brings us to the end of this tiny little universe...</p>
     <p class="final-line">Hope you liked it very much. 😊</p>
     <div class="footer final-line">MADE WITH WARM WISHES · 15.12.2026</div>
@@ -334,8 +332,8 @@ function openLetter(){
   letterOpened=true;
   document.getElementById('envelope').classList.add('open');
   const btn=document.getElementById('letterNext');
-  btn.textContent='A guest 🐈 is waiting ahead!';
-  document.getElementById('letterHint').textContent='The note is yours. A tiny visitor is next.';
+  btn.querySelector('.letter-next-main').textContent='A guest 🐈 is waiting ahead!';
+  document.getElementById('letterHint').textContent='Your little visitor is next.';
   btn.classList.remove('ghost');
 }
 function letterButtonAction(){
@@ -373,7 +371,12 @@ function revealWish(card){
     confetti(35);
   }
 }
-document.getElementById('videoUpload').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const v=document.getElementById('catVideo');v.src=URL.createObjectURL(f);v.hidden=false;document.getElementById('videoPlaceholder').hidden=true;v.load()});
+const catVideo=document.getElementById('catVideo');
+catVideo.addEventListener('click',async()=>{
+  catVideo.muted=!catVideo.muted;
+  if(!catVideo.muted){try{await catVideo.play()}catch(e){catVideo.muted=true}}
+});
+catVideo.play().catch(()=>{});
 function confetti(n=65){const symbols=['✦','✧','♡','✺'];for(let i=0;i<n;i++){const el=document.createElement('span');el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.cssText=`position:fixed;z-index:10;left:${Math.random()*100}vw;top:-25px;color:${['#f5dce9','#cbb8f3','#f4dfae','#ffffff'][i%4]};font-size:${12+Math.random()*18}px;pointer-events:none;transition:transform ${2+Math.random()*2}s linear,opacity 3s`;document.body.appendChild(el);requestAnimationFrame(()=>{el.style.transform=`translate(${(Math.random()-.5)*180}px,${105+Math.random()*100}vh) rotate(${Math.random()*500}deg)`;el.style.opacity='0'});setTimeout(()=>el.remove(),4200)}}
 
 // Build the moon scene: the moon rises into prominence, stars soften,
