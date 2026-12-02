@@ -209,12 +209,15 @@ video{object-fit:contain}
 
 .video-sound-hint{font:12px Arial,sans-serif;color:#cbbbe7;margin:10px 0 0;min-height:18px;transition:opacity .4s}
 .video-sound-hint.hide{opacity:0}
+@keyframes musicBounce{0%,100%{transform:translateY(0) scale(1);box-shadow:0 6px 24px #08061766,0 0 0 0 #e7dcf780}30%{transform:translateY(-16px) scale(1.07);box-shadow:0 18px 30px #08061744,0 0 0 8px #e7dcf72e}50%{transform:translateY(0) scale(1)}65%{transform:translateY(-7px) scale(1.03)}80%{transform:translateY(0) scale(1)}}
+.music-toggle.bounce{animation:musicBounce 1.3s ease-in-out infinite;background:#e7dcf7;color:#302847;border-color:#f4eaff;font-size:14px;padding:12px 18px}
 </style>
 </head>
 <body>
 <div id="stars"></div>
 
-<button id="musicToggle" class="music-toggle" type="button" aria-pressed="false" onclick="toggleBirthdayMusic()">♫ Tap to start music</button>
+<audio id="bgSong" src="co2.mp3" loop preload="auto"></audio>
+<button id="musicToggle" class="music-toggle bounce" type="button" aria-pressed="false" onclick="toggleBirthdayMusic()">♫ Play CO2</button>
 
 <section class="hero" id="top">
   <div class="hero-orbit orbit-one" aria-hidden="true"><i></i></div>
@@ -305,8 +308,8 @@ video{object-fit:contain}
     <div class="moon-spacer" aria-hidden="true"></div>
     <div class="moon-quote">
       <div class="quote-mark">✧</div>
-      <h2 class="script">When the moon keeps shining,<br>the stars seem blurred forever.</h2>
-      <p>Some lights have a way of holding our attention😋</p>
+      <h2 class="script">When the moon keeps shining,<br>even the stars seem to grow quiet.</h2>
+      <p>Some lights have a way of holding our attention.</p>
       <div class="moon-next-wrap"><button class="btn moon-next" onclick="goTo('ending')">bs, one last wish 🥳</button></div>
     </div>
   </div>
@@ -481,19 +484,24 @@ function confetti(n=65){const symbols=['✦','✧','♡','✺'];for(let i=0;i<n;
   }else reveal();
 })();
 
-// Soft, original ambient notes made with the browser's audio engine.
-// Browsers only allow sound after a real tap/click/key press, so the music starts on the
-// very first one (and the button only says "Pause" once sound is genuinely running).
+// Background music: the CO2 song (co2.mp3, placed next to index.html).
+// If that file is missing, a soft ambient tune made by the browser plays instead.
+// Browsers only allow sound after a tap, so the bouncing "Play CO2" button starts it.
+const bgSong=document.getElementById('bgSong');
+const musicButton=document.getElementById('musicToggle');
+let songFailed=false;
+let usingSynth=false;
 let birthdayAudio=null;
 let masterGain=null;
 let birthdayMusicOn=false;
 let musicTimer=null;
 let musicStep=0;
+bgSong.addEventListener('error',()=>{songFailed=true});
 const musicChords=[
-  [261.63,329.63,392.00,493.88], // Cmaj7
-  [220.00,261.63,329.63,392.00], // Am7
-  [174.61,220.00,261.63,329.63], // Fmaj7
-  [196.00,246.94,293.66,392.00]  // G6
+  [261.63,329.63,392.00,493.88],
+  [220.00,261.63,329.63,392.00],
+  [174.61,220.00,261.63,329.63],
+  [196.00,246.94,293.66,392.00]
 ];
 function playSoftNote(frequency,when,duration,volume){
   const ctx=birthdayAudio;
@@ -522,91 +530,69 @@ function scheduleMusicPhrase(){
   }
   musicStep++;
 }
-// Keep the background music gentle while the cat video is playing with its own sound.
+// Keep the music low while the cat video plays with its own sound.
 function duckMusic(){
-  if(!masterGain||!birthdayAudio)return;
   const videoLoud=!catVideo.paused&&!catVideo.muted;
-  masterGain.gain.setTargetAtTime(videoLoud?0.2:1,birthdayAudio.currentTime,0.4);
+  bgSong.volume=videoLoud?0.2:1;
+  if(masterGain&&birthdayAudio)masterGain.gain.setTargetAtTime(videoLoud?0.2:1,birthdayAudio.currentTime,0.4);
 }
-function setMusicUI(on,label){
-  const button=document.getElementById('musicToggle');
-  button.textContent=label||(on?'Ⅱ Pause music':'♫ Play music');
-  button.classList.toggle('playing',on);
-  button.setAttribute('aria-pressed',on?'true':'false');
+function setMusicUI(on){
+  musicButton.textContent=on?'Ⅱ Pause CO2':'♫ Play CO2';
+  musicButton.classList.toggle('playing',on);
+  musicButton.setAttribute('aria-pressed',on?'true':'false');
 }
-async function startBirthdayMusic(){
+async function startSynthFallback(){
   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContextClass){setMusicUI(false,'Music unavailable');return false;}
+  if(!AudioContextClass)return false;
   if(!birthdayAudio){
     birthdayAudio=new AudioContextClass();
     masterGain=birthdayAudio.createGain();
     masterGain.connect(birthdayAudio.destination);
-    // If the browser suspends audio later (tab switch, phone call), keep the button honest.
-    birthdayAudio.addEventListener('statechange',()=>{
-      if(birthdayAudio.state!=='running'&&birthdayMusicOn){
-        birthdayMusicOn=false;
-        clearInterval(musicTimer);musicTimer=null;
-        setMusicUI(false,'♫ Tap to start music');
-        armFirstTap();
-      }
-    });
   }
-  try{
-    // resume() can hang forever when called without a gesture, so don't wait on it for long.
-    await Promise.race([birthdayAudio.resume(),new Promise(r=>setTimeout(r,700))]);
-    if(birthdayAudio.state==='running'){
-      // iOS Safari: a tiny silent buffer inside the gesture fully unlocks audio.
-      try{const b=birthdayAudio.createBuffer(1,1,22050),src=birthdayAudio.createBufferSource();src.buffer=b;src.connect(birthdayAudio.destination);src.start(0)}catch(e){}
-    }
-  }catch(error){}
-  if(birthdayAudio.state!=='running'){
-    birthdayMusicOn=false;
-    setMusicUI(false,'♫ Tap to start music');
-    return false;
-  }
-  if(!birthdayMusicOn){
-    birthdayMusicOn=true;
-    scheduleMusicPhrase();
-    clearInterval(musicTimer);
-    musicTimer=setInterval(scheduleMusicPhrase,720);
-  }
-  setMusicUI(true);
-  duckMusic();
+  try{await Promise.race([birthdayAudio.resume(),new Promise(r=>setTimeout(r,700))])}catch(e){}
+  if(birthdayAudio.state!=='running')return false;
+  usingSynth=true;
+  birthdayMusicOn=true;
+  scheduleMusicPhrase();
+  clearInterval(musicTimer);
+  musicTimer=setInterval(scheduleMusicPhrase,720);
   return true;
 }
+async function startBirthdayMusic(){
+  let ok=false;
+  if(!songFailed){
+    try{
+      await bgSong.play();
+      usingSynth=false;
+      birthdayMusicOn=true;
+      ok=true;
+    }catch(e){
+      // NotSupportedError = co2.mp3 is missing/unreadable; anything else = browser blocked it.
+      if(e&&e.name==='NotSupportedError')songFailed=true;
+      else{setMusicUI(false);return false}
+    }
+  }
+  if(!ok)ok=await startSynthFallback();
+  setMusicUI(ok);
+  if(ok)duckMusic();
+  return ok;
+}
+async function stopBirthdayMusic(){
+  birthdayMusicOn=false;
+  bgSong.pause();
+  clearInterval(musicTimer);
+  musicTimer=null;
+  if(birthdayAudio)await birthdayAudio.suspend();
+  setMusicUI(false);
+}
 async function toggleBirthdayMusic(){
-  if(birthdayMusicOn){
-    birthdayMusicOn=false;
-    clearInterval(musicTimer);
-    musicTimer=null;
-    if(birthdayAudio)await birthdayAudio.suspend();
-    setMusicUI(false);
-  }else{
-    await startBirthdayMusic();
-  }
+  musicButton.classList.remove('bounce'); // stop bouncing once she has clicked it
+  if(birthdayMusicOn)await stopBirthdayMusic();
+  else await startBirthdayMusic();
 }
-// Start on the very first real tap/click/key press anywhere on the page.
-// (pointerdown is NOT counted as a user gesture by mobile Chrome, so use pointerup/touchend/click.)
-let firstTapArmed=false;
-const firstTapEvents=['pointerup','touchend','click','keydown'];
-async function firstTap(event){
-  if(event.target&&event.target.closest&&event.target.closest('#musicToggle'))return;
-  if(birthdayMusicOn)return;
-  const ok=await startBirthdayMusic();
-  if(ok){
-    firstTapEvents.forEach(e=>document.removeEventListener(e,firstTap,true));
-    firstTapArmed=false;
-  }
-}
-function armFirstTap(){
-  if(firstTapArmed)return;
-  firstTapArmed=true;
-  firstTapEvents.forEach(e=>document.addEventListener(e,firstTap,true));
-}
-setMusicUI(false,'♫ Tap to start music');
-armFirstTap();
-// If the browser happens to allow autoplay, music begins straight away.
-window.addEventListener('load',()=>{startBirthdayMusic()});
+// If the browser pauses the song by itself (phone call, etc.), keep the button honest.
+bgSong.addEventListener('pause',()=>{if(!usingSynth&&birthdayMusicOn){birthdayMusicOn=false;setMusicUI(false)}});
+setMusicUI(false);
 
 </script>
 </body>
