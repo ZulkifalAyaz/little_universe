@@ -207,12 +207,14 @@ video{object-fit:contain}
 .cat-video-frame video{width:100%;height:auto;max-height:72svh;object-fit:contain;border-radius:18px;background:#100e20;cursor:pointer}
 @media(max-width:650px){.cat-video-frame video{max-height:68svh;border-radius:15px}}
 
+.video-sound-hint{font:12px Arial,sans-serif;color:#cbbbe7;margin:10px 0 0;min-height:18px;transition:opacity .4s}
+.video-sound-hint.hide{opacity:0}
 </style>
 </head>
 <body>
 <div id="stars"></div>
 
-<button id="musicToggle" class="music-toggle" type="button" aria-pressed="true" onclick="toggleBirthdayMusic()">Ⅱ Pause music</button>
+<button id="musicToggle" class="music-toggle" type="button" aria-pressed="false" onclick="toggleBirthdayMusic()">♫ Tap to start music</button>
 
 <section class="hero" id="top">
   <div class="hero-orbit orbit-one" aria-hidden="true"><i></i></div>
@@ -249,6 +251,10 @@ video{object-fit:contain}
     <div class="eyebrow">02 · A special delivery</div>
     <h2>A tiny guest has arrived.</h2>
     <p>Someone very small insisted on bringing you a birthday cake.</p>
+    <div class="video-frame cat-video-frame">
+      <video id="catVideo" src="cat-birthday.mp4" autoplay muted loop playsinline preload="auto" aria-label="A birthday cat bringing a cake" title="Tap the video to turn sound on or off"></video>
+    </div>
+    <p class="video-sound-hint" id="videoSoundHint">🔊 Tap the video for sound</p>
     <div class="cake" aria-label="Birthday cake">🎂</div>
     <div><span class="candle">🕯️</span> <span class="candle">🕯️</span> <span class="candle">🕯️</span></div>
     <p style="font-size:14px">Tap the candles to make a wish.</p>
@@ -257,9 +263,6 @@ video{object-fit:contain}
       <div class="wish-afterglow" id="wishAfterglow">
         <button class="btn next-wish-btn" onclick="goTo('wishes')">Wait! some wishes meant for you. watch them here. ✨</button>
       </div>
-    </div>
-    <div class="video-frame cat-video-frame">
-      <video id="catVideo" src="cat-birthday.mp4" autoplay muted loop playsinline preload="auto" aria-label="A birthday cat bringing a cake" title="Tap the video to turn sound on or off"></video>
     </div>
   </div>
 </section>
@@ -372,11 +375,53 @@ function revealWish(card){
   }
 }
 const catVideo=document.getElementById('catVideo');
+const videoHint=document.getElementById('videoSoundHint');
+let userMutedVideo=false;      // true only if she taps the video to mute it herself
+let userHasInteracted=false;   // browsers allow sound only after a tap/click/key press
+function updateVideoHint(){videoHint.classList.toggle('hide',!catVideo.muted)}
+async function tryVideoSound(){
+  if(userMutedVideo||!userHasInteracted)return;
+  catVideo.muted=false;
+  catVideo.volume=1;
+  try{await catVideo.play()}catch(e){catVideo.muted=true;catVideo.play().catch(()=>{})}
+  updateVideoHint();
+  duckMusic();
+}
 catVideo.addEventListener('click',async()=>{
-  catVideo.muted=!catVideo.muted;
-  if(!catVideo.muted){try{await catVideo.play()}catch(e){catVideo.muted=true}}
+  userHasInteracted=true;
+  if(catVideo.muted){
+    userMutedVideo=false;
+    catVideo.muted=false;
+    try{await catVideo.play()}catch(e){catVideo.muted=true}
+  }else{
+    userMutedVideo=true;
+    catVideo.muted=true;
+  }
+  updateVideoHint();
+  duckMusic();
 });
+['pointerup','touchend','click','keydown'].forEach(evt=>document.addEventListener(evt,(e)=>{
+  userHasInteracted=true;
+  if(e.target===catVideo)return; // the video's own tap handler decides mute/unmute
+  if(videoInView)tryVideoSound();
+},true));
+// Play (with sound) while the video is on screen; pause it when she scrolls away.
+let videoInView=false;
+new IntersectionObserver(entries=>entries.forEach(e=>{
+  videoInView=e.isIntersecting&&e.intersectionRatio>=.5;
+  if(videoInView){
+    catVideo.play().catch(()=>{});
+    tryVideoSound();
+  }else if(!e.isIntersecting){
+    catVideo.pause();
+    duckMusic();
+  }
+}),{threshold:[0,.5]}).observe(catVideo);
+catVideo.addEventListener('volumechange',()=>{updateVideoHint();duckMusic()});
+catVideo.addEventListener('play',duckMusic);
+catVideo.addEventListener('pause',duckMusic);
 catVideo.play().catch(()=>{});
+updateVideoHint();
 function confetti(n=65){const symbols=['✦','✧','♡','✺'];for(let i=0;i<n;i++){const el=document.createElement('span');el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.cssText=`position:fixed;z-index:10;left:${Math.random()*100}vw;top:-25px;color:${['#f5dce9','#cbb8f3','#f4dfae','#ffffff'][i%4]};font-size:${12+Math.random()*18}px;pointer-events:none;transition:transform ${2+Math.random()*2}s linear,opacity 3s`;document.body.appendChild(el);requestAnimationFrame(()=>{el.style.transform=`translate(${(Math.random()-.5)*180}px,${105+Math.random()*100}vh) rotate(${Math.random()*500}deg)`;el.style.opacity='0'});setTimeout(()=>el.remove(),4200)}}
 
 // Build the moon scene: the moon rises into prominence, stars soften,
@@ -437,8 +482,10 @@ function confetti(n=65){const symbols=['✦','✧','♡','✺'];for(let i=0;i<n;
 })();
 
 // Soft, original ambient notes made with the browser's audio engine.
-// Browsers require a user gesture before sound can begin.
+// Browsers only allow sound after a real tap/click/key press, so the music starts on the
+// very first one (and the button only says "Pause" once sound is genuinely running).
 let birthdayAudio=null;
+let masterGain=null;
 let birthdayMusicOn=false;
 let musicTimer=null;
 let musicStep=0;
@@ -460,11 +507,11 @@ function playSoftNote(frequency,when,duration,volume){
   gain.gain.setValueAtTime(0.0001,when);
   gain.gain.exponentialRampToValueAtTime(volume,when+0.12);
   gain.gain.exponentialRampToValueAtTime(0.0001,when+duration);
-  osc.connect(tone);tone.connect(gain);gain.connect(ctx.destination);
+  osc.connect(tone);tone.connect(gain);gain.connect(masterGain);
   osc.start(when);osc.stop(when+duration+0.04);
 }
 function scheduleMusicPhrase(){
-  if(!birthdayAudio||!birthdayMusicOn)return;
+  if(!birthdayAudio||!birthdayMusicOn||birthdayAudio.state!=='running')return;
   const chord=musicChords[Math.floor(musicStep/4)%musicChords.length];
   const note=chord[musicStep%4];
   const now=birthdayAudio.currentTime;
@@ -475,56 +522,91 @@ function scheduleMusicPhrase(){
   }
   musicStep++;
 }
-async function startBirthdayMusic(){
+// Keep the background music gentle while the cat video is playing with its own sound.
+function duckMusic(){
+  if(!masterGain||!birthdayAudio)return;
+  const videoLoud=!catVideo.paused&&!catVideo.muted;
+  masterGain.gain.setTargetAtTime(videoLoud?0.2:1,birthdayAudio.currentTime,0.4);
+}
+function setMusicUI(on,label){
   const button=document.getElementById('musicToggle');
+  button.textContent=label||(on?'Ⅱ Pause music':'♫ Play music');
+  button.classList.toggle('playing',on);
+  button.setAttribute('aria-pressed',on?'true':'false');
+}
+async function startBirthdayMusic(){
   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContextClass){button.textContent='Music unavailable';return false;}
-  if(!birthdayAudio)birthdayAudio=new AudioContextClass();
+  if(!AudioContextClass){setMusicUI(false,'Music unavailable');return false;}
+  if(!birthdayAudio){
+    birthdayAudio=new AudioContextClass();
+    masterGain=birthdayAudio.createGain();
+    masterGain.connect(birthdayAudio.destination);
+    // If the browser suspends audio later (tab switch, phone call), keep the button honest.
+    birthdayAudio.addEventListener('statechange',()=>{
+      if(birthdayAudio.state!=='running'&&birthdayMusicOn){
+        birthdayMusicOn=false;
+        clearInterval(musicTimer);musicTimer=null;
+        setMusicUI(false,'♫ Tap to start music');
+        armFirstTap();
+      }
+    });
+  }
   try{
-    if(birthdayAudio.state==='suspended')await birthdayAudio.resume();
-    if(!birthdayMusicOn){
-      birthdayMusicOn=true;
-      scheduleMusicPhrase();
-      musicTimer=setInterval(scheduleMusicPhrase,720);
+    // resume() can hang forever when called without a gesture, so don't wait on it for long.
+    await Promise.race([birthdayAudio.resume(),new Promise(r=>setTimeout(r,700))]);
+    if(birthdayAudio.state==='running'){
+      // iOS Safari: a tiny silent buffer inside the gesture fully unlocks audio.
+      try{const b=birthdayAudio.createBuffer(1,1,22050),src=birthdayAudio.createBufferSource();src.buffer=b;src.connect(birthdayAudio.destination);src.start(0)}catch(e){}
     }
-    button.textContent='Ⅱ Pause music';
-    button.classList.add('playing');
-    button.setAttribute('aria-pressed','true');
-    return true;
-  }catch(error){
-    button.textContent='♫ Tap to start music';
-    button.classList.remove('playing');
-    button.setAttribute('aria-pressed','false');
+  }catch(error){}
+  if(birthdayAudio.state!=='running'){
+    birthdayMusicOn=false;
+    setMusicUI(false,'♫ Tap to start music');
     return false;
   }
+  if(!birthdayMusicOn){
+    birthdayMusicOn=true;
+    scheduleMusicPhrase();
+    clearInterval(musicTimer);
+    musicTimer=setInterval(scheduleMusicPhrase,720);
+  }
+  setMusicUI(true);
+  duckMusic();
+  return true;
 }
 async function toggleBirthdayMusic(){
-  const button=document.getElementById('musicToggle');
   if(birthdayMusicOn){
     birthdayMusicOn=false;
     clearInterval(musicTimer);
     musicTimer=null;
     if(birthdayAudio)await birthdayAudio.suspend();
-    button.textContent='♫ Play music';
-    button.classList.remove('playing');
-    button.setAttribute('aria-pressed','false');
+    setMusicUI(false);
   }else{
     await startBirthdayMusic();
   }
 }
-// Try to start as soon as the page loads. If the browser blocks autoplay,
-// begin on the visitor's first tap anywhere on the page.
-window.addEventListener('load',()=>{
-  const firstTap=async(event)=>{
-    if(event.target&&event.target.closest&&event.target.closest('#musicToggle'))return;
-    if(!birthdayMusicOn)await startBirthdayMusic();
-    document.removeEventListener('pointerdown',firstTap,true);
-    document.removeEventListener('keydown',firstTap,true);
-  };
-  document.addEventListener('pointerdown',firstTap,true);
-  document.addEventListener('keydown',firstTap,true);
-  startBirthdayMusic();
-});
+// Start on the very first real tap/click/key press anywhere on the page.
+// (pointerdown is NOT counted as a user gesture by mobile Chrome, so use pointerup/touchend/click.)
+let firstTapArmed=false;
+const firstTapEvents=['pointerup','touchend','click','keydown'];
+async function firstTap(event){
+  if(event.target&&event.target.closest&&event.target.closest('#musicToggle'))return;
+  if(birthdayMusicOn)return;
+  const ok=await startBirthdayMusic();
+  if(ok){
+    firstTapEvents.forEach(e=>document.removeEventListener(e,firstTap,true));
+    firstTapArmed=false;
+  }
+}
+function armFirstTap(){
+  if(firstTapArmed)return;
+  firstTapArmed=true;
+  firstTapEvents.forEach(e=>document.addEventListener(e,firstTap,true));
+}
+setMusicUI(false,'♫ Tap to start music');
+armFirstTap();
+// If the browser happens to allow autoplay, music begins straight away.
+window.addEventListener('load',()=>{startBirthdayMusic()});
 
 </script>
 </body>
