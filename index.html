@@ -14,8 +14,8 @@ button,input{font:inherit}button{cursor:pointer}
 @keyframes twinkle{to{opacity:.12;transform:scale(.55)}}
 section{position:relative;z-index:1;min-height:100svh;padding:88px 22px;display:flex;align-items:center;justify-content:center;text-align:center}
 .hero{background:radial-gradient(ellipse at 50% 40%,#39305f 0,#211d40 42%,#17152f 78%);overflow:hidden}
-.moon{position:absolute;top:12%;right:13%;width:74px;height:74px;border-radius:50%;background:#f2e8c9;box-shadow:0 0 55px #e6d7ff88}
-.moon:after{content:"";position:absolute;left:22px;top:-8px;width:72px;height:72px;border-radius:50%;background:#292347}
+.moon{position:absolute;top:12%;right:13%;width:74px;height:74px;border-radius:50%;background:#f2e8c9;box-shadow:0 0 28px #e6d7ff38;animation:softMoonGlow 5.8s ease-in-out infinite}
+@keyframes softMoonGlow{0%,100%{filter:brightness(1);box-shadow:0 0 22px #e6d7ff28,0 0 42px #e6d7ff12}50%{filter:brightness(1.07);box-shadow:0 0 34px #e6d7ff55,0 0 62px #e6d7ff24}}\n.moon:after{content:"";position:absolute;left:22px;top:-8px;width:72px;height:72px;border-radius:50%;background:#292347}
 .eyebrow{letter-spacing:.25em;text-transform:uppercase;font:11px Arial,sans-serif;color:#c8b8e9}
 h1{font-size:clamp(44px,9vw,92px);font-weight:400;line-height:1.02;margin:20px 0;color:#f6edff}
 h2{font-size:clamp(34px,6vw,58px);font-weight:400;margin:0 0 18px}
@@ -211,6 +211,23 @@ video{object-fit:contain}
 .video-sound-hint.hide{opacity:0}
 @keyframes musicBounce{0%,100%{transform:translateY(0) scale(1);box-shadow:0 6px 24px #08061766,0 0 0 0 #e7dcf780}30%{transform:translateY(-16px) scale(1.07);box-shadow:0 18px 30px #08061744,0 0 0 8px #e7dcf72e}50%{transform:translateY(0) scale(1)}65%{transform:translateY(-7px) scale(1.03)}80%{transform:translateY(0) scale(1)}}
 .music-toggle.bounce{animation:musicBounce 1.3s ease-in-out infinite;background:#e7dcf7;color:#302847;border-color:#f4eaff;font-size:14px;padding:12px 18px;max-width:min(300px,80vw);line-height:1.35;text-align:center}
+
+/* Small personal easter-eggs: warm pizza memory and number-ten cameo */
+.pizza-scene{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fff0b8 0%,#f5d98a 42%,#d9a94f 100%);color:#49351c}
+.pizza-scene .eyebrow{color:#8a642b}
+.pizza-card{position:relative;z-index:1;max-width:650px;padding:clamp(28px,6vw,58px);border-radius:28px;background:#fff9e9dd;box-shadow:0 24px 70px #6b461d25}
+.pizza-card h2{color:#76501e}
+.pizza-card p{color:#795b32;margin-bottom:0}
+.pizza-art{font-size:clamp(70px,16vw,112px);line-height:1.2;margin:6px 0 18px;filter:drop-shadow(0 12px 12px #8a5b2a25);animation:pizzaFloat 4s ease-in-out infinite}
+@keyframes pizzaFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+.pizza-glow{position:absolute;width:360px;height:360px;border-radius:50%;background:#fff8d7aa;filter:blur(45px);left:50%;top:50%;transform:translate(-50%,-50%)}
+.football-scene{background:radial-gradient(ellipse at 50% 35%,#3b4770 0%,#242044 55%,#17152f 100%);overflow:hidden}
+.football-card{max-width:650px}
+.football-art{width:min(76vw,310px);margin:12px auto 18px;filter:drop-shadow(0 18px 28px #07061755);animation:footballBob 4.4s ease-in-out infinite}
+.football-art svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes footballBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.football-scene p{color:#e2d9f2}
+
 </style>
 </head>
 <body>
@@ -296,6 +313,55 @@ video{object-fit:contain}
   </div>
 </section>
 
+
+<section id="pizza-note" class="pizza-scene">
+  <div class="pizza-glow" aria-hidden="true"></div>
+  <div class="wrap pizza-card fade">
+    <div class="eyebrow">04 · A tiny memory</div>
+    <div class="pizza-art" aria-hidden="true">🍕</div>
+    <h2 class="script">Pizza tastes better with the left hand.</h2>
+    <p>Some little moments are too funny not to remember. 😂</p>
+  </div>
+</section>
+
+<section id="number-ten" class="football-scene">
+  <div class="wrap football-card fade">
+    <div class="eyebrow">05 · A little extra-time surprise</div>
+    <h2 class="script">A little magic from number 10.</h2>
+    <div class="football-art" aria-label="A playful cartoon footballer in an Argentina-inspired number 10 shirt">
+      <svg viewBox="0 0 300 300" role="img" aria-label="Cartoon footballer wearing a blue and white number 10 shirt">
+        <defs>
+          <linearGradient id="ballshine" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d7d3e8"/></linearGradient>
+        </defs>
+        <ellipse cx="150" cy="274" rx="83" ry="12" fill="#17152f" opacity=".12"/>
+        <path d="M103 113 Q150 88 197 113 L222 222 Q150 249 78 222Z" fill="#f7f5f2" stroke="#d8d0e7" stroke-width="3"/>
+        <path d="M113 108 L135 111 L135 233 L91 228Z" fill="#77bde7"/>
+        <path d="M165 111 L187 108 L209 228 L165 233Z" fill="#77bde7"/>
+        <path d="M135 111 L165 111 L165 233 L135 233Z" fill="#fff"/>
+        <path d="M111 112 Q150 92 189 112 L177 137 Q150 126 123 137Z" fill="#f0c6a6"/>
+        <path d="M117 104 Q150 68 183 104 L181 122 Q150 111 119 122Z" fill="#3a2b2b"/>
+        <circle cx="150" cy="77" r="42" fill="#e8b994"/>
+        <path d="M108 75 Q105 34 149 29 Q192 30 193 75 Q177 54 161 55 Q137 58 108 75Z" fill="#34292a"/>
+        <path d="M119 88 Q150 101 181 88 Q174 119 150 120 Q126 117 119 88Z" fill="#4a302b"/>
+        <circle cx="136" cy="78" r="3.3" fill="#30242a"/><circle cx="164" cy="78" r="3.3" fill="#30242a"/>
+        <path d="M142 96 Q150 101 158 96" fill="none" stroke="#8c5148" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="150" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="43" font-weight="800" fill="#2c6fa5">10</text>
+        <path d="M94 135 L70 159 L53 204" fill="none" stroke="#e8b994" stroke-width="18" stroke-linecap="round"/>
+        <path d="M206 135 L230 159 L244 195" fill="none" stroke="#e8b994" stroke-width="18" stroke-linecap="round"/>
+        <path d="M118 229 L112 266" stroke="#25233b" stroke-width="22" stroke-linecap="round"/>
+        <path d="M182 229 L190 266" stroke="#25233b" stroke-width="22" stroke-linecap="round"/>
+        <path d="M96 269 L126 269" stroke="#f7f5f2" stroke-width="13" stroke-linecap="round"/>
+        <path d="M177 269 L207 269" stroke="#f7f5f2" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="249" cy="225" r="26" fill="url(#ballshine)" stroke="#4d4a5e" stroke-width="2"/>
+        <path d="M249 208 l9 7 -3 11 -12 0 -5 -10Z M229 224 l9 1 4 10 -8 7 M265 225 l-8 0 -5 10 8 7" fill="#333247"/>
+        <path d="M48 71 l5 12 13 1 -10 8 3 13 -11 -7 -11 7 3 -13 -10 -8 13 -1Z" fill="#f4dfae"/>
+        <path d="M241 48 l4 9 10 1 -8 6 2 10 -8 -5 -8 5 2 -10 -8 -6 10 -1Z" fill="#f4dfae"/>
+      </svg>
+    </div>
+    <p>For the love of the beautiful game — and the magic of number 10. ⚽</p>
+  </div>
+</section>
+
 <section id="moon-note" class="moon-scene">
   <div class="moon-sky" aria-hidden="true">
     <div class="moon-halo"></div>
@@ -304,7 +370,7 @@ video{object-fit:contain}
     <div class="falling-magic" id="fallingMagic"></div>
   </div>
   <div class="wrap moon-copy">
-    <div class="eyebrow moon-eyebrow">04 · A thought beneath the moon</div>
+    <div class="eyebrow moon-eyebrow">06 · A thought beneath the moon</div>
     <div class="moon-spacer" aria-hidden="true"></div>
     <div class="moon-quote">
       <div class="quote-mark">✧</div>
@@ -317,7 +383,7 @@ video{object-fit:contain}
 
 <section class="final" id="ending">
   <div class="wrap final-sequence" id="finalSequence">
-    <div class="eyebrow final-line">05 · And one last thing...</div>
+    <div class="eyebrow final-line">07 · And one last thing...</div>
     <h2 class="script final-line">May life be lovely to you, Safiyyah.</h2>
     <p class="final-line">May this new chapter bring kind people, beautiful surprises, and memories worth keeping.</p>
     <p class="final-line">May you keep finding little reasons to smile, even on ordinary days.</p>
@@ -380,6 +446,68 @@ function sfxNoise(ctx,when,dur,f0,f1,vol,type){
   src.connect(f);f.connect(g);g.connect(ctx.destination);
   src.start(when);src.stop(when+dur+0.05);
 }
+
+// A short, celebratory firework display, drawn behind the page content.
+let fireworksCanvas=null, fireworksCtx=null, fireworksFrame=null, fireworkParticles=[];
+function launchFireworks(){
+  if(!fireworksCanvas){
+    fireworksCanvas=document.createElement('canvas');
+    fireworksCanvas.id='birthdayFireworks';
+    fireworksCanvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none';
+    document.body.appendChild(fireworksCanvas);
+    fireworksCtx=fireworksCanvas.getContext('2d');
+  }
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  fireworksCanvas.width=Math.floor(innerWidth*dpr);
+  fireworksCanvas.height=Math.floor(innerHeight*dpr);
+  fireworksCtx.setTransform(dpr,0,0,dpr,0,0);
+  const colors=['#ffe8a8','#f7c9e7','#d9c5ff','#ffffff','#a9dcff'];
+  const bursts=window.innerWidth<600?5:7;
+  for(let b=0;b<bursts;b++){
+    const x=innerWidth*(.12+Math.random()*.76);
+    const y=innerHeight*(.12+Math.random()*.42);
+    const count=34+Math.floor(Math.random()*18);
+    const color=colors[Math.floor(Math.random()*colors.length)];
+    for(let i=0;i<count;i++){
+      const a=(Math.PI*2*i)/count, speed=1.2+Math.random()*3.4;
+      fireworkParticles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:48+Math.random()*25,max:73,size:1.3+Math.random()*2.2,color});
+    }
+  }
+  if(fireworksFrame)cancelAnimationFrame(fireworksFrame);
+  const draw=()=>{
+    fireworksCtx.clearRect(0,0,innerWidth,innerHeight);
+    fireworkParticles=fireworkParticles.filter(p=>p.life>0);
+    for(const p of fireworkParticles){
+      p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.988;p.vy*=.988;p.life--;
+      fireworksCtx.globalAlpha=Math.max(0,p.life/p.max);
+      fireworksCtx.fillStyle=p.color;
+      fireworksCtx.shadowBlur=9;fireworksCtx.shadowColor=p.color;
+      fireworksCtx.beginPath();fireworksCtx.arc(p.x,p.y,p.size,0,Math.PI*2);fireworksCtx.fill();
+    }
+    fireworksCtx.globalAlpha=1;fireworksCtx.shadowBlur=0;
+    if(fireworkParticles.length)fireworksFrame=requestAnimationFrame(draw);
+    else{fireworksCtx.clearRect(0,0,innerWidth,innerHeight);fireworksFrame=null}
+  };
+  draw();
+}
+function playFireworkSounds(){
+  const ctx=getSfx();if(!ctx)return;
+  const now=ctx.currentTime+.03;
+  // Soft rising whistles followed by bright, airy crackles.
+  for(let i=0;i<4;i++){
+    const t=now+i*.22;
+    const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
+    osc.type='sawtooth';osc.frequency.setValueAtTime(280+Math.random()*120,t);
+    osc.frequency.exponentialRampToValueAtTime(1150+Math.random()*500,t+.42);
+    filter.type='lowpass';filter.frequency.setValueAtTime(1700,t);
+    gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.045,t+.12);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+.46);
+    osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+.5);
+    sfxNoise(ctx,t+.38,.28,2600,650,.16,'highpass');
+    [880,1175,1568].forEach((f,j)=>sfxBell(ctx,f,t+.43+j*.045,.55,.035));
+  }
+}
+
 // Candles: a soft "whooosh" of breath, a puff, then a sparkly cheer.
 function playBlowSound(){
   const ctx=getSfx();if(!ctx)return;
@@ -410,8 +538,10 @@ function blowCandles(){
   section.classList.add('birthday-burst');
   action.classList.add('blowing');
   document.querySelectorAll('.candle').forEach(c=>{c.textContent='💨';c.style.filter='drop-shadow(0 0 12px #f6e2ff)'});
-  confetti(145);
-  setTimeout(()=>confetti(75),420);
+  launchFireworks();
+  playFireworkSounds();
+  confetti(220);
+  setTimeout(()=>confetti(115),420);
   setTimeout(()=>{
     document.querySelectorAll('.candle').forEach(c=>c.textContent='✨');
     action.classList.remove('blowing');
@@ -482,7 +612,7 @@ catVideo.addEventListener('play',duckMusic);
 catVideo.addEventListener('pause',duckMusic);
 catVideo.play().catch(()=>{});
 updateVideoHint();
-function confetti(n=65){const symbols=['✦','✧','♡','✺'];for(let i=0;i<n;i++){const el=document.createElement('span');el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.cssText=`position:fixed;z-index:10;left:${Math.random()*100}vw;top:-25px;color:${['#f5dce9','#cbb8f3','#f4dfae','#ffffff'][i%4]};font-size:${12+Math.random()*18}px;pointer-events:none;transition:transform ${2+Math.random()*2}s linear,opacity 3s`;document.body.appendChild(el);requestAnimationFrame(()=>{el.style.transform=`translate(${(Math.random()-.5)*180}px,${105+Math.random()*100}vh) rotate(${Math.random()*500}deg)`;el.style.opacity='0'});setTimeout(()=>el.remove(),4200)}}
+function confetti(n=65){const symbols=['✦','✧','♡','✺','⋆','✧'];for(let i=0;i<n;i++){const el=document.createElement('span');el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.cssText=`position:fixed;z-index:10;left:${Math.random()*100}vw;top:-25px;color:${['#f5dce9','#cbb8f3','#f4dfae','#ffffff'][i%4]};font-size:${12+Math.random()*18}px;pointer-events:none;transition:transform ${2+Math.random()*2}s linear,opacity 3s`;document.body.appendChild(el);requestAnimationFrame(()=>{el.style.transform=`translate(${(Math.random()-.5)*180}px,${105+Math.random()*100}vh) rotate(${Math.random()*500}deg)`;el.style.opacity='0'});setTimeout(()=>el.remove(),4200)}}
 
 // Build the moon scene: the moon rises into prominence, stars soften,
 // and tiny magical flecks drift down while the message gently appears.
