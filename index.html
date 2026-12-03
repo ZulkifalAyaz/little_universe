@@ -15,7 +15,8 @@ button,input{font:inherit}button{cursor:pointer}
 section{position:relative;z-index:1;min-height:100svh;padding:88px 22px;display:flex;align-items:center;justify-content:center;text-align:center}
 .hero{background:radial-gradient(ellipse at 50% 40%,#39305f 0,#211d40 42%,#17152f 78%);overflow:hidden}
 .moon{position:absolute;top:12%;right:13%;width:74px;height:74px;border-radius:50%;background:#f2e8c9;box-shadow:0 0 28px #e6d7ff38;animation:softMoonGlow 5.8s ease-in-out infinite}
-@keyframes softMoonGlow{0%,100%{filter:brightness(1);box-shadow:0 0 22px #e6d7ff28,0 0 42px #e6d7ff12}50%{filter:brightness(1.07);box-shadow:0 0 34px #e6d7ff55,0 0 62px #e6d7ff24}}\n.moon:after{content:"";position:absolute;left:22px;top:-8px;width:72px;height:72px;border-radius:50%;background:#292347}
+@keyframes softMoonGlow{0%,100%{filter:brightness(1);box-shadow:0 0 22px #e6d7ff28,0 0 42px #e6d7ff12}50%{filter:brightness(1.07);box-shadow:0 0 34px #e6d7ff55,0 0 62px #e6d7ff24}}
+.moon:after{content:"";position:absolute;left:22px;top:-8px;width:72px;height:72px;border-radius:50%;background:#292347}
 .eyebrow{letter-spacing:.25em;text-transform:uppercase;font:11px Arial,sans-serif;color:#c8b8e9}
 h1{font-size:clamp(44px,9vw,92px);font-weight:400;line-height:1.02;margin:20px 0;color:#f6edff}
 h2{font-size:clamp(34px,6vw,58px);font-weight:400;margin:0 0 18px}
@@ -228,6 +229,19 @@ video{object-fit:contain}
 @keyframes footballBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .football-scene p{color:#e2d9f2}
 
+
+/* The pizza memory reveals the No. 10 invitation after a quiet pause. */
+.pizza-next-wrap{margin-top:30px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .9s ease,transform .9s ease}
+.pizza-next-wrap.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.pizza-next{font-size:14px;max-width:min(340px,88vw);line-height:1.35}
+.kick-leg{transform-box:fill-box;transform-origin:top center;animation:footFlick 2.2s ease-in-out infinite}
+.kicked-ball{transform-box:view-box;transform-origin:218px 249px;animation:ballKick 2.2s ease-in-out infinite}
+@keyframes footFlick{0%,18%,100%{transform:rotate(0)}28%{transform:rotate(-24deg)}40%{transform:rotate(8deg)}52%{transform:rotate(0)}}
+@keyframes ballKick{0%,22%,100%{transform:translate(0,0)}34%{transform:translate(18px,-48px)}49%{transform:translate(34px,-5px)}62%{transform:translate(18px,-20px)}76%{transform:translate(0,0)}}
+.football-next-wrap{margin-top:28px}
+.gentle-reminder{max-width:620px;margin:24px auto 0!important;font-size:14px!important;color:#d8cbed!important;opacity:.9}
+@media(prefers-reduced-motion:reduce){.kick-leg,.kicked-ball{animation:none!important}.pizza-next-wrap{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -308,7 +322,7 @@ video{object-fit:contain}
     </div>
     <div class="wishes-complete" id="wishesComplete">
       <p>All three wishes, safely delivered. 💌</p>
-      <button class="btn" onclick="goTo('moon-note')">One more little moment ☾</button>
+      <button class="btn" onclick="goTo('pizza-note')">A Pizza reminder 🍕</button>
     </div>
   </div>
 </section>
@@ -321,6 +335,9 @@ video{object-fit:contain}
     <div class="pizza-art" aria-hidden="true">🍕</div>
     <h2 class="script">Pizza tastes better with the left hand.</h2>
     <p>Some little moments are too funny not to remember. 😂</p>
+    <div class="pizza-next-wrap">
+      <button class="btn pizza-next" id="pizzaNext" onclick="goTo('number-ten')">Even No. 10 has a birthday wish for you ⚽</button>
+    </div>
   </div>
 </section>
 
@@ -349,16 +366,19 @@ video{object-fit:contain}
         <path d="M94 135 L70 159 L53 204" fill="none" stroke="#e8b994" stroke-width="18" stroke-linecap="round"/>
         <path d="M206 135 L230 159 L244 195" fill="none" stroke="#e8b994" stroke-width="18" stroke-linecap="round"/>
         <path d="M118 229 L112 266" stroke="#25233b" stroke-width="22" stroke-linecap="round"/>
-        <path d="M182 229 L190 266" stroke="#25233b" stroke-width="22" stroke-linecap="round"/>
+        <path class="kick-leg" d="M182 229 L190 266" stroke="#25233b" stroke-width="22" stroke-linecap="round"/>
         <path d="M96 269 L126 269" stroke="#f7f5f2" stroke-width="13" stroke-linecap="round"/>
         <path d="M177 269 L207 269" stroke="#f7f5f2" stroke-width="13" stroke-linecap="round"/>
-        <circle cx="249" cy="225" r="26" fill="url(#ballshine)" stroke="#4d4a5e" stroke-width="2"/>
-        <path d="M249 208 l9 7 -3 11 -12 0 -5 -10Z M229 224 l9 1 4 10 -8 7 M265 225 l-8 0 -5 10 8 7" fill="#333247"/>
+        <g class="kicked-ball"><circle cx="218" cy="249" r="23" fill="url(#ballshine)" stroke="#4d4a5e" stroke-width="2"/>
+        <path d="M218 234 l8 6 -3 10 -10 0 -5 -9Z M200 248 l8 1 4 9 -7 6 M234 249 l-7 0 -4 9 7 6" fill="#333247"/></g>
         <path d="M48 71 l5 12 13 1 -10 8 3 13 -11 -7 -11 7 3 -13 -10 -8 13 -1Z" fill="#f4dfae"/>
         <path d="M241 48 l4 9 10 1 -8 6 2 10 -8 -5 -8 5 2 -10 -8 -6 10 -1Z" fill="#f4dfae"/>
       </svg>
     </div>
-    <p>For the love of the beautiful game — and the magic of number 10. ⚽</p>
+    <p>May your days be full of goals, joy, and a little magic. ⚽</p>
+    <div class="football-next-wrap">
+      <button class="btn" onclick="goTo('moon-note')">One little moment ☾</button>
+    </div>
   </div>
 </section>
 
@@ -374,7 +394,7 @@ video{object-fit:contain}
     <div class="moon-spacer" aria-hidden="true"></div>
     <div class="moon-quote">
       <div class="quote-mark">✧</div>
-      <h2 class="script">When the moon keeps shining,<br>even the stars seem to grow quiet.</h2>
+      <h2 class="script">When the moon keeps on shining forever,<br>we dare not look at the stars.</h2>
       <p>Some lights have a way of holding our attention.</p>
       <div class="moon-next-wrap"><button class="btn moon-next" onclick="goTo('ending')">bs, one last wish 🥳</button></div>
     </div>
@@ -390,6 +410,7 @@ video{object-fit:contain}
     <h1 class="final-line">Happy Birthday <span class="script">🥳</span></h1>
     <p class="final-line">And that brings us to the end of this tiny little universe...</p>
     <p class="final-line">Hope you liked it very much. 😊</p>
+    <p class="final-line gentle-reminder">Keep your own light, Safiyyah. Stay true to your values, and keep your parents’ love and guidance close.</p>
     <div class="footer final-line">MADE WITH WARM WISHES · 15.12.2026</div>
   </div>
 </section>
@@ -412,7 +433,18 @@ function letterButtonAction(){
   if(!letterOpened){openLetter();return}
   goTo('surprise');
 }
-function goTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+let pizzaRevealTimer=null;
+function goTo(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+  if(id==='pizza-note'){
+    const wrap=document.querySelector('.pizza-next-wrap');
+    if(wrap){
+      wrap.classList.remove('show');
+      if(pizzaRevealTimer)clearTimeout(pizzaRevealTimer);
+      pizzaRevealTimer=setTimeout(()=>wrap.classList.add('show'),2600);
+    }
+  }
+}
 // ---- Sound effects (made with the browser's audio engine, no extra files) ----
 let sfxCtx=null;
 function getSfx(){
