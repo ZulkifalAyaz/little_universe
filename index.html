@@ -214,7 +214,7 @@ video{object-fit:contain}
 .music-toggle.bounce{animation:musicBounce 1.3s ease-in-out infinite;background:#e7dcf7;color:#302847;border-color:#f4eaff;font-size:14px;padding:12px 18px;max-width:min(300px,80vw);line-height:1.35;text-align:center}
 
 /* Small personal easter-eggs: warm pizza memory and number-ten cameo */
-.pizza-scene{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fff0b8 0%,#f5d98a 42%,#d9a94f 100%);color:#49351c}
+.pizza-scene{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#fff0b8 0%,#f5d98a 34%,#e4bd69 53%,#4b4160 78%,#211d40 100%);color:#49351c}
 .pizza-scene .eyebrow{color:#8a642b}
 .pizza-card{position:relative;z-index:1;max-width:650px;padding:clamp(28px,6vw,58px);border-radius:28px;background:#fff9e9dd;box-shadow:0 24px 70px #6b461d25}
 .pizza-card h2{color:#76501e}
@@ -241,6 +241,69 @@ video{object-fit:contain}
 .football-next-wrap{margin-top:28px}
 .gentle-reminder{max-width:620px;margin:24px auto 0!important;font-size:14px!important;color:#d8cbed!important;opacity:.9}
 @media(prefers-reduced-motion:reduce){.kick-leg,.kicked-ball{animation:none!important}.pizza-next-wrap{transition:none!important}}
+
+
+/* Spotify-Wrapped-inspired story language: bold type, flowing colour, clean emphasis */
+#wishes,.pizza-scene,.football-scene,.moon-scene,.values-scene,.final{
+  isolation:isolate;
+}
+#wishes:before,.pizza-scene:before,.football-scene:before,.values-scene:before,.final:before{
+  content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 18% 22%,#b79aff30,transparent 38%),
+             radial-gradient(ellipse at 82% 76%,#e49acb22,transparent 38%);
+  filter:blur(28px);animation:wrappedDrift 13s ease-in-out infinite alternate;
+}
+@keyframes wrappedDrift{0%{transform:translate3d(-2%,1%,0) scale(1)}100%{transform:translate3d(3%,-2%,0) scale(1.12)}}
+.spotify-headline{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-style:normal;
+  font-size:clamp(40px,9vw,82px);line-height:.98;letter-spacing:-.055em;color:#fff;margin:18px auto 20px;max-width:760px}
+.spotify-headline em{font-style:normal;color:#c5a7ff;text-shadow:0 0 35px #b79aff55}
+.spotify-subline{font-family:Arial,Helvetica,sans-serif;font-size:clamp(17px,3.7vw,23px);
+  line-height:1.35;letter-spacing:-.02em;color:#f3eaff;max-width:590px;margin:14px auto}
+.wrapped-kicker{font:700 11px Arial,sans-serif;letter-spacing:.25em;color:#d2c1ff}
+.age-wrap{display:flex;flex-direction:column;align-items:center;margin:8px auto 0;line-height:.82}
+.age-number{font:900 clamp(120px,34vw,250px)/.85 Arial,sans-serif;letter-spacing:-.09em;color:#c8b1ff;
+  text-shadow:0 0 45px #b69aff45;display:block;transform-origin:center;transition:transform .5s,color .5s}
+.age-caption{font:700 11px Arial,sans-serif;letter-spacing:.35em;color:#e7ddff;margin-top:17px}
+.birthday-reveal{font:900 clamp(38px,9vw,82px)/.95 Arial,sans-serif;letter-spacing:-.055em;color:#fff;text-shadow:0 0 32px #d7baff55}
+.birthday-reveal span{display:inline-block;filter:drop-shadow(0 0 16px #ffcf9a66)}
+.end-whisper{font:600 16px Arial,sans-serif;color:#c9bce2}
+.values-scene{overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#44346d 0%,#282044 48%,#141226 100%)}
+.values-copy{position:relative;z-index:1;max-width:720px}
+.values-number{font-size:clamp(50px,10vw,90px);color:#d7c3ff;margin:16px 0;animation:wrappedDrift 5s ease-in-out infinite alternate}
+.values-quiet{font:15px/1.7 Arial,sans-serif;color:#d7cde9;max-width:440px;margin:24px auto}
+.values-next{margin-top:18px}
+.moon-next-wrap .btn{font-family:Arial,sans-serif;font-weight:700}
+.final{background:radial-gradient(ellipse at 50% 42%,#46336f 0%,#262044 48%,#111020 100%);overflow:hidden}
+.final-sequence{position:relative;z-index:1;gap:12px}
+.final-sequence p{font-family:Arial,sans-serif}
+.final-line{transition:opacity .85s ease,transform .85s cubic-bezier(.2,.75,.2,1)}
+.final-line.show{animation:storyTextIn .9s cubic-bezier(.2,.75,.2,1) both}
+@keyframes storyTextIn{0%{opacity:0;transform:translateY(28px) scale(.97);filter:blur(8px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+
+
+.balloon-wishes{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,24px);align-items:center;margin:38px auto 22px;max-width:720px}
+.balloon-wish{background:transparent;border:0;min-height:245px;padding:10px 4px;position:relative;overflow:visible}
+.balloon-front{display:flex;align-items:center;flex-direction:column;gap:12px}
+.balloon-shape{width:clamp(92px,19vw,142px);height:clamp(116px,23vw,168px);border-radius:52% 48% 48% 52%/43% 43% 57% 57%;
+  display:grid;place-items:center;font-size:34px;color:#fff;position:relative;
+  box-shadow:inset -13px -15px 24px #17152f35,inset 12px 10px 20px #ffffff45,0 18px 34px #09071955;
+  animation:balloonFloat 3.6s ease-in-out infinite}
+.balloon-shape:after{content:"";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);border-left:8px solid transparent;border-right:8px solid transparent;border-top:13px solid #d5c3f5}
+.balloon-shape:before{content:"";position:absolute;left:50%;top:100%;width:1px;height:45px;background:#eadfff99}
+.balloon-lilac{background:radial-gradient(circle at 30% 25%,#e6d8ff,#a98ae7 55%,#7357b3)}
+.balloon-rose{background:radial-gradient(circle at 30% 25%,#ffe1f1,#e79bc9 55%,#a85f9b);animation-delay:.45s}
+.balloon-gold{background:radial-gradient(circle at 30% 25%,#fff1c9,#e9c36e 55%,#b18a3c);animation-delay:.9s}
+@keyframes balloonFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
+.balloon-wish .prompt{font:700 13px Arial,sans-serif;color:#f8f1ff}
+.balloon-wish .tap-note{font:11px Arial,sans-serif;letter-spacing:.12em;color:#c7b8e1;text-transform:uppercase}
+.balloon-wish .hidden{display:none;max-width:210px;font:700 clamp(14px,2.5vw,18px)/1.45 Arial,sans-serif;color:#fff;text-shadow:0 2px 18px #c7aaff55}
+.balloon-wish.revealed .balloon-front{display:none}
+.balloon-wish.revealed .hidden{display:block;animation:storyTextIn .75s both}
+.balloon-wish.revealed{background:radial-gradient(ellipse,#ffffff12,transparent 72%);cursor:default}
+.balloon-wish.revealed:before{content:"✦";position:absolute;color:#f8e7b8;font-size:26px;top:18%;left:18%;animation:balloonSpark .8s ease-out both}
+.balloon-wish.revealed:after{content:"✧";position:absolute;color:#d9c4ff;font-size:22px;bottom:20%;right:15%;animation:balloonSpark 1s ease-out both}
+@keyframes balloonSpark{from{opacity:1;transform:scale(.3) rotate(0)}to{opacity:0;transform:scale(2.5) rotate(80deg)}}
+@media(max-width:650px){.balloon-wishes{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.balloon-wish{min-height:200px;padding:4px 0}.balloon-shape{width:min(27vw,105px);height:min(34vw,132px)}.balloon-wish .prompt{font-size:11px}.balloon-wish .hidden{font-size:13px}.balloon-wish .tap-note{font-size:9px}}
 
 </style>
 </head>
@@ -306,17 +369,17 @@ video{object-fit:contain}
     <h2 class="script">A few things I wish for you...</h2>
     <p>Three little envelopes. Each one is hiding a wish with your name on it.</p>
     <div class="wish-progress"><span id="wishCount">0</span> of 3 wishes opened <span class="progress-track"><i id="wishProgressFill"></i></span></div>
-    <div class="wishes">
-      <div class="wish" role="button" tabindex="0" onclick="revealWish(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();revealWish(this)}">
-        <div class="wish-front"><div class="symbol">☾</div><strong class="prompt">A little moon-letter</strong><span class="tap-note">tap to open</span></div>
+    <div class="wishes balloon-wishes">
+      <div class="wish balloon-wish" role="button" tabindex="0" aria-label="Pop balloon one to reveal a wish" onclick="revealWish(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();revealWish(this)}">
+        <div class="balloon-front"><span class="balloon-shape balloon-lilac">✦</span><strong class="prompt">Pop for a wish</strong><span class="tap-note">tap the balloon</span></div>
         <div class="hidden"><span class="wish-stamp">01 · FOR YOUR DAYS</span>May ordinary days hold extraordinary little moments.</div>
       </div>
-      <div class="wish" role="button" tabindex="0" onclick="revealWish(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();revealWish(this)}">
-        <div class="wish-front"><div class="symbol">✧</div><strong class="prompt">A little star-letter</strong><span class="tap-note">tap to open</span></div>
-        <div class="hidden"><span class="wish-stamp">02 · FOR YOUR DREAMS</span>May you find the courage to follow what makes your heart feel alive.</div>
+      <div class="wish balloon-wish" role="button" tabindex="0" aria-label="Pop balloon two to reveal a wish" onclick="revealWish(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();revealWish(this)}">
+        <div class="balloon-front"><span class="balloon-shape balloon-rose">✧</span><strong class="prompt">Pop for a wish</strong><span class="tap-note">tap the balloon</span></div>
+        <div class="hidden"><span class="wish-stamp">02 · FOR YOUR DREAMS</span>May you find the courage to chase every beautiful thing you dream of.</div>
       </div>
-      <div class="wish" role="button" tabindex="0" onclick="revealWish(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();revealWish(this)}">
-        <div class="wish-front"><div class="symbol">♡</div><strong class="prompt">A little heart-letter</strong><span class="tap-note">tap to open</span></div>
+      <div class="wish balloon-wish" role="button" tabindex="0" aria-label="Pop balloon three to reveal a wish" onclick="revealWish(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();revealWish(this)}">
+        <div class="balloon-front"><span class="balloon-shape balloon-gold">♡</span><strong class="prompt">Pop for a wish</strong><span class="tap-note">tap the balloon</span></div>
         <div class="hidden"><span class="wish-stamp">03 · FOR YOUR HEART</span>May it always have more reasons to smile than reasons to worry.</div>
       </div>
     </div>
@@ -333,7 +396,7 @@ video{object-fit:contain}
   <div class="wrap pizza-card fade">
     <div class="eyebrow">04 · A tiny memory</div>
     <div class="pizza-art" aria-hidden="true">🍕</div>
-    <h2 class="script">Pizza tastes better with the left hand.</h2>
+    <h2 class="script">Pizza tastes better with LEFT Hand, I guess.</h2>
     <p>Some little moments are too funny not to remember. 😂</p>
     <div class="pizza-next-wrap">
       <button class="btn pizza-next" id="pizzaNext" onclick="goTo('number-ten')">Even No. 10 has a birthday wish for you ⚽</button>
@@ -396,19 +459,32 @@ video{object-fit:contain}
       <div class="quote-mark">✧</div>
       <h2 class="script">When the moon keeps on shining forever,<br>we dare not look at the stars.</h2>
       <p>Some lights have a way of holding our attention.</p>
-      <div class="moon-next-wrap"><button class="btn moon-next" onclick="goTo('ending')">bs, one last wish 🥳</button></div>
+      <div class="moon-next-wrap"><button class="btn moon-next" onclick="goTo('be-yourself')">one little reminder ☾</button></div>
     </div>
+  </div>
+</section>
+
+
+<section id="be-yourself" class="values-scene">
+  <div class="values-orbit" aria-hidden="true"></div>
+  <div class="wrap values-copy">
+    <div class="eyebrow">07 · A little reminder</div>
+    <div class="values-number">✦</div>
+    <h2 class="spotify-headline">Keep being <em>you.</em></h2>
+    <p class="spotify-subline">The world doesn't need a copy of anyone else.</p>
+    <p class="values-quiet">Stay true to your values, and keep your parents’ love and guidance close.</p>
+    <button class="btn values-next" onclick="goTo('ending')">One last thing →</button>
   </div>
 </section>
 
 <section class="final" id="ending">
   <div class="wrap final-sequence" id="finalSequence">
-    <div class="eyebrow final-line">07 · And one last thing...</div>
-    <h2 class="script final-line">May life be lovely to you, Safiyyah.</h2>
-    <p class="final-line">May this new chapter bring kind people, beautiful surprises, and memories worth keeping.</p>
-    <p class="final-line">May you keep finding little reasons to smile, even on ordinary days.</p>
-    <h1 class="final-line">Happy Birthday <span class="script">🥳</span></h1>
-    <p class="final-line">And that brings us to the end of this tiny little universe...</p>
+    <div class="eyebrow final-line">08 · Your next chapter</div>
+    <div class="wrapped-kicker final-line">A NEW CHAPTER UNLOCKED</div><div class="age-wrap final-line"><span class="age-number" id="ageNumber">0</span><span class="age-caption">YEARS OF YOU</span></div><h2 class="spotify-headline final-line">Twenty-one looks <em>bright</em> on you.</h2>
+    <p class="final-line spotify-subline">May this chapter bring kind people, beautiful surprises, and memories worth keeping.</p>
+    <p class="final-line spotify-subline">And may you keep finding little reasons to smile, even on ordinary days.</p>
+    <h1 class="final-line birthday-reveal" id="birthdayReveal">HAPPY BIRTHDAY <span>🥳</span></h1>
+    <p class="final-line end-whisper">And that brings us to the end of this tiny little universe...</p>
     <p class="final-line">Hope you liked it very much. 😊</p>
     <p class="final-line gentle-reminder">Keep your own light, Safiyyah. Stay true to your values, and keep your parents’ love and guidance close.</p>
     <div class="footer final-line">MADE WITH WARM WISHES · 15.12.2026</div>
@@ -586,6 +662,8 @@ let openedWishes=0;
 function revealWish(card){
   if(card.classList.contains('revealed'))return;
   card.classList.add('revealed');
+  card.classList.add('popped');
+  confetti(24);
   openedWishes++;
   playWishChime(openedWishes);
   duckForSfx(openedWishes>=3?3000:1800);
@@ -701,6 +779,48 @@ function confetti(n=65){const symbols=['✦','✧','♡','✺','⋆','✧'];for(
     },{threshold:.25});
     io.observe(ending);
   }else reveal();
+})();
+
+
+// Wrapped-style age counter and birthday fireworks.
+(function(){
+  const ending=document.getElementById('ending');
+  const number=document.getElementById('ageNumber');
+  const birthday=document.getElementById('birthdayReveal');
+  if(!ending||!number||!birthday)return;
+  let ran=false;
+  function countTo21(){
+    if(ran)return;ran=true;
+    const start=performance.now(),duration=2300;
+    function tick(now){
+      const p=Math.min(1,(now-start)/duration);
+      const eased=1-Math.pow(1-p,3);
+      const value=Math.round(eased*21);
+      number.textContent=value;
+      number.style.transform=`scale(${1+Math.sin(p*Math.PI*9)*.035})`;
+      if(p<1)requestAnimationFrame(tick);
+      else{
+        number.textContent='21';
+        number.style.transform='scale(.72)';
+        setTimeout(()=>number.classList.add('settled'),450);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  const ageObserver=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.isIntersecting)){countTo21();ageObserver.disconnect();}
+  },{threshold:.35});
+  ageObserver.observe(ending);
+  const birthdayObserver=new MutationObserver(()=>{
+    if(birthday.classList.contains('show')){
+      launchFireworks();
+      playFireworkSounds();
+      confetti(190);
+      setTimeout(()=>{launchFireworks();confetti(90)},650);
+      birthdayObserver.disconnect();
+    }
+  });
+  birthdayObserver.observe(birthday,{attributes:true,attributeFilter:['class']});
 })();
 
 // Background music: the CO2 song (co2.mp3, placed next to index.html).
